@@ -10,7 +10,8 @@ const STORAGE_KEY = 'skytoday.settings';
 
 function readStored() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') ?? {};
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
+    return stored && typeof stored === 'object' ? stored : {};
   } catch {
     return {};
   }
@@ -24,6 +25,12 @@ function writeStored(settings) {
   }
 }
 
+/** A lagna number 1–12, or null for anything else (from the URL or saved settings). */
+function validLagna(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 1 && n <= 12 ? n : null;
+}
+
 export function clampTime(t) {
   return Math.min(MAX_TIME, Math.max(MIN_TIME, t));
 }
@@ -33,13 +40,13 @@ export function initialState() {
   const params = new URLSearchParams(location.search);
   const stored = readStored();
   const t = params.get('t') ? Date.parse(params.get('t')) : NaN;
-  const lagna = Number(params.get('lagna'));
+  const lagna = validLagna(params.get('lagna')) ?? validLagna(stored.lagna) ?? 1;
   const chart = params.get('chart') ?? stored.chart;
   const node = params.get('node') ?? stored.node;
   return {
     live: !Number.isFinite(t),
     time: new Date(Number.isFinite(t) ? clampTime(t) : Date.now()),
-    lagna: Number.isInteger(lagna) && lagna >= 1 && lagna <= 12 ? lagna : (Number(stored.lagna) || 1),
+    lagna,
     chart: chart === 'south' ? 'south' : 'north',
     node: node === 'mean' ? 'mean' : 'true',
   };

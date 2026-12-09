@@ -53,6 +53,16 @@ const ingressHtml = join(ingressRows(h, sky.ingresses, utcFormat));
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
+    {/* Only the site's own files may run or load: no inline scripts, no other
+        hosts, no plugins, no forms. Left out in development, where the dev
+        server injects inline styles. GitHub Pages cannot send headers, so it
+        is a meta tag. */}
+    {import.meta.env.PROD && (
+      <meta
+        http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      />
+    )}
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
