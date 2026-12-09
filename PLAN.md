@@ -68,11 +68,10 @@ Times are shown in the device's local time zone with the UTC offset visible.
    - Performance: the full summary (9 grahas × sign and nakshatra × previous and next) takes ~250 ms. Compute it off the slider's hot path (debounced or in a worker).
 4. ~~**Visuals:** wheel, lagna switcher, North / South Indian chart, matrix, table.~~ (done.)
 5. ~~**Time control:** live mode, picker, time tape.~~ (done with milestone 4.)
-6. **Search: pages Google can read.** For Jyotish students looking up current sidereal positions, not daily-horoscope searches.
-   - One static page per lagna (`/lagna/mesha/` …), each with its own title, description and links to the others; the home page keeps all lagnas.
-   - The day's positions and next sign changes written into the HTML at build time (refreshed by a daily rebuild), with the live calculation on top.
-   - A sign-change page per year (`/transits/2027/`) from the ingress engine.
-   - Titles and opening text in the words people search: gochar, graha positions today, sidereal, Lahiri, North / South Indian chart.
+6. **Search: one page Google can read.** For Jyotish students looking up current sidereal positions, not daily-horoscope searches. The site stays a single page; no separate lagna or year pages (decided 9 Dec 2026).
+   - Title, description and headings in the words people search: gochar, graha positions today, sidereal, Lahiri, North / South Indian chart, all 12 lagnas.
+   - The day's positions, the lagna matrix and the next sign changes written into the HTML at build time (refreshed by a daily rebuild), so the tables have real numbers before JavaScript runs; the live calculation replaces them on load. The layout does not change.
+   - The accuracy claim (checked against NASA JPL Horizons) stated plainly on the page.
 7. **Design pass and deploy:** canonical URLs, sitemap.xml, robots.txt, a share image of the wheel, structured data (a free web tool), Google Search Console (verified by DNS, no script).
 
 ## Open questions
