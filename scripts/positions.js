@@ -6,6 +6,7 @@ import { grahaPositions } from '../src/lib/astro/positions.js';
 import { describeLongitude, SIGNS, NAKSHATRAS, GRAHAS } from '../src/lib/astro/zodiac.js';
 import { formatDMS, toDMS } from '../src/lib/astro/angles.js';
 import { isCombust } from '../src/lib/astro/combustion.js';
+import { ingressSummary } from '../src/lib/astro/ingress.js';
 
 const args = process.argv.slice(2);
 const node = args.includes('--mean') ? 'mean' : 'true';
@@ -40,4 +41,18 @@ for (const p of r.points) {
       flags,
     ].join(' '),
   );
+}
+
+// Sign ingresses, in the device's time zone.
+const when = (d) => d.toLocaleString(undefined, {
+  year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
+});
+const ingresses = ingressSummary(date, { node });
+console.log('\nSign ingresses');
+for (const p of r.points) {
+  const { previous, next } = ingresses[p.id].sign;
+  const name = `${GRAHAS[p.id].sanskrit} · ${GRAHAS[p.id].english}`.padEnd(20);
+  const prev = previous ? `entered ${SIGNS[previous.to - 1].sanskrit} ${when(previous.date)}${previous.retrograde ? ' (R)' : ''}` : '';
+  const nxt = next ? `enters ${SIGNS[next.to - 1].sanskrit} ${when(next.date)}${next.retrograde ? ' (R)' : ''}` : '';
+  console.log(`${name} ${prev.padEnd(44)} ${nxt}`);
 }

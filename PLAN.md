@@ -63,7 +63,9 @@ Times are shown in the device's local time zone with the UTC offset visible.
 
 1. ~~Project setup~~ (done).
 2. ~~**Engine and reference tests:**~~ (done: positions, ayanamsa, nodes, derived values, combustion, lagna matrix; passing against JPL Horizons).
-3. **Ingress search,** with tests.
+3. ~~**Ingress search,** with tests.~~ (done: sign and nakshatra, previous / next, retrograde re-entries; checked against a brute-force scan and published 2025 transit dates).
+   - Display note: an arcsecond of a slow graha is a long time (Saturn near a station: ~1″ ≈ 15 min or more), so different software can disagree by minutes or hours on slow-planet ingress times. Show those to the hour or day, the Moon and fast planets to the minute.
+   - Performance: the full summary (9 grahas × sign and nakshatra × previous and next) takes ~250 ms. Compute it off the slider's hot path (debounced or in a worker).
 4. **Visuals:** wheel, lagna switcher, North / South Indian chart, matrix, table.
 5. **Time control:** live mode, picker, slider, animation.
 6. **Design pass and deploy.**

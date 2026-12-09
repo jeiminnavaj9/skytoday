@@ -69,6 +69,14 @@ export function tropicalLongitude(id, date, { node = 'true' } = {}) {
   }
 }
 
+/**
+ * Sidereal longitude of one graha, in degrees.
+ * Options: { ayanamsa: 'lahiri', node: 'true' | 'mean' }
+ */
+export function siderealLongitude(id, date, { ayanamsa: ayanamsaId = 'lahiri', node = 'true' } = {}) {
+  return norm360(tropicalLongitude(id, date, { node }) - ayanamsa(date, ayanamsaId).true);
+}
+
 // Half-width of the central difference used for speed, in days.
 const SPEED_STEP_DAYS = 0.25;
 
