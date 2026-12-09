@@ -19,6 +19,24 @@ const ORBS = Object.entries(DEFAULT_COMBUSTION_ORBS).map(([id, orb]) => ({
 // The site name is not decided yet.
 const siteName = 'Sky Today';
 
+// Search and sharing: the page's one address, its preview, and what it is.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pageUrl = new URL(base, Astro.site).href;
+const title = `Graha gochar today: sidereal positions for all 12 lagnas | ${siteName}`;
+const description = 'Current sidereal (Lahiri) positions of the nine grahas and the house each is in for all 12 lagnas, in North and South Indian charts, with sign-change dates. Checked against NASA JPL Horizons.';
+const shareImage = new URL(`${base}og.png`, Astro.site).href;
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: siteName,
+  url: pageUrl,
+  description,
+  applicationCategory: 'ReferenceApplication',
+  operatingSystem: 'Any (runs in the browser)',
+  isAccessibleForFree: true,
+  inLanguage: 'en',
+});
+
 // The sky when the site was built, written into the tables so search engines
 // (and readers without JavaScript) see real positions. The page recalculates
 // on load and replaces them. Opens on Mesha; the page then switches to the
@@ -35,9 +53,21 @@ const ingressHtml = join(ingressRows(h, sky.ingresses, utcFormat));
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Graha gochar today: sidereal positions for all 12 lagnas | {siteName}</title>
-    <meta name="description" content="Current sidereal (Lahiri) positions of the nine grahas and the house each is in for all 12 lagnas, in North and South Indian charts, with sign-change dates. Checked against NASA JPL Horizons." />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The sidereal wheel and the North Indian house chart" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={structuredData}></script>
     <style is:global>
       @import url("../styles/app.css");
     </style>

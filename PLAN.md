@@ -72,7 +72,8 @@ Times are shown in the device's local time zone with the UTC offset visible.
    - Title, description and headings in the words people search: gochar, graha positions today, sidereal, Lahiri, North / South Indian chart, all 12 lagnas.
    - The day's positions, the lagna matrix and the next sign changes written into the HTML at build time (refreshed by a daily rebuild), so the tables have real numbers before JavaScript runs; the live calculation replaces them on load. The layout does not change.
    - The accuracy claim (checked against NASA JPL Horizons) stated plainly on the page.
-7. **Design pass and deploy:** canonical URLs, sitemap.xml, robots.txt, a share image of the wheel, structured data (a free web tool), Google Search Console (verified by DNS, no script).
+7. **Deploy:** GitHub Pages, public repository `jeiminnavaj9/skytoday`, site at https://jeiminnavaj9.github.io/skytoday/. A GitHub Actions workflow tests, builds and publishes on every push to main and daily at 18:35 UTC (just after midnight in India), so the positions written into the page are that day's. Done in the page: canonical URL, share preview (`public/og.png`, the wheel and North Indian chart), structured data (a free web app), `sitemap.xml`.
+   - Google Search Console: add the site as a URL-prefix property and verify with its HTML meta tag (a github.io address cannot be verified by DNS); then submit the sitemap. A `robots.txt` is only read at a domain's root, so it is left out until there is a custom domain.
 
 ## Open questions
 
