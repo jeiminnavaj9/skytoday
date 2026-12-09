@@ -50,14 +50,14 @@ Times are shown in the device's local time zone with the UTC offset visible.
 
 ## Features
 
-1. **Sidereal wheel (hero view):** sign and nakshatra rings with degree ticks; each planet at its exact longitude; R and C markers; hover or tap a planet for its exact numbers. Updates live.
-2. **Lagna switcher:** 12 buttons, Mesha to Meena. Choosing one rotates the wheel smoothly to put that sign in the 1st house and redraws the house chart.
-3. **House chart:** North Indian or South Indian, with a remembered toggle.
-4. **All-lagna matrix:** 12 rows (lagnas) × 9 columns (planets), each cell the house number, shaded by house type (kendra, trikona, dusthana, upachaya).
+1. **Sidereal wheel (hero view):** sign and nakshatra rings with degree ticks; each planet at its exact longitude; R and C as superscripts; hover or tap a planet for its exact numbers. Updates live.
+2. **Lagna switcher:** a dropdown (Mesha to Meena) with previous / next buttons; the matrix rows select a lagna too. Choosing one rotates the wheel smoothly to put that sign in the 1st house and redraws the house chart.
+3. **House chart:** North Indian or South Indian, with a remembered toggle. Same type as the wheel, no bold or italic, no colour coding; rashi numbers only (North), house numbers only (South); R and C as superscripts. A key beside the charts defines R and C and lists the combustion orbs. The wheel and the house chart are equal squares that fit one screen.
+4. **All-lagna matrix:** 12 rows (lagnas) × 9 columns (planets), each cell the house number, shaded by house type (kendra and trikona filled, dusthana hatched, others plain).
 5. **Positions table:** the exact values for every point, with the ayanamsa shown.
-6. **Time control:** a "now" mode that updates live, plus a date-and-time picker and a slider to move through time (hours / days / months scales). The view animates as time moves.
+6. **Time control:** a "now" mode that updates live, a date-and-time picker, and a time tape: a ruler of dates dragged under a fixed needle (hours / days / months / years scales), which stays where it is left, coasts after a flick, and steps with the arrow keys and the buttons at its ends.
 7. **Ingresses:** for each planet, "entered X on …" and "enters Y in … days".
-8. **Design:** light and dark themes, readable on phones, accessible (keyboard, screen-reader labels for the charts).
+8. **Design:** the Manuscript (Loom) theme, light only; readable on phones, accessible (keyboard, screen-reader labels for the charts).
 
 ## Milestones
 
@@ -66,9 +66,14 @@ Times are shown in the device's local time zone with the UTC offset visible.
 3. ~~**Ingress search,** with tests.~~ (done: sign and nakshatra, previous / next, retrograde re-entries; checked against a brute-force scan and published 2025 transit dates).
    - Display note: an arcsecond of a slow graha is a long time (Saturn near a station: ~1″ ≈ 15 min or more), so different software can disagree by minutes or hours on slow-planet ingress times. Show those to the hour or day, the Moon and fast planets to the minute.
    - Performance: the full summary (9 grahas × sign and nakshatra × previous and next) takes ~250 ms. Compute it off the slider's hot path (debounced or in a worker).
-4. **Visuals:** wheel, lagna switcher, North / South Indian chart, matrix, table.
-5. **Time control:** live mode, picker, slider, animation.
-6. **Design pass and deploy.**
+4. ~~**Visuals:** wheel, lagna switcher, North / South Indian chart, matrix, table.~~ (done.)
+5. ~~**Time control:** live mode, picker, time tape.~~ (done with milestone 4.)
+6. **Search: pages Google can read.** For Jyotish students looking up current sidereal positions, not daily-horoscope searches.
+   - One static page per lagna (`/lagna/mesha/` …), each with its own title, description and links to the others; the home page keeps all lagnas.
+   - The day's positions and next sign changes written into the HTML at build time (refreshed by a daily rebuild), with the live calculation on top.
+   - A sign-change page per year (`/transits/2027/`) from the ingress engine.
+   - Titles and opening text in the words people search: gochar, graha positions today, sidereal, Lahiri, North / South Indian chart.
+7. **Design pass and deploy:** canonical URLs, sitemap.xml, robots.txt, a share image of the wheel, structured data (a free web tool), Google Search Console (verified by DNS, no script).
 
 ## Open questions
 

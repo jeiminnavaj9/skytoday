@@ -1,0 +1,24 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "midnight",
+  "axes": "dark/grotesk-sans/cool",
+  "nav": "two-row sticky top bar: wordmark, time readout, node setting; time controls",
+  "footer": "credits and method, two lines",
+  "imagery": "none, the instrument is the picture",
+  "photos": [],
+  "entry": "live sky",
+  "signature": "the sidereal wheel turning to the chosen lagna",
+  "sections": [
+   "sky: wheel, lagna switcher, house chart",
+   "all-lagna matrix",
+   "exact positions (band)",
+   "sign changes"
+  ],
+  "waived": [],
+  "prompt": "Vedic transits for all 12 lagnas, observatory tone",
+  "date": "2026-12-09",
+  "mode": "build"
+ }
+]
