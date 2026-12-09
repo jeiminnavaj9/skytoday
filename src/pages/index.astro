@@ -1,0 +1,30 @@
+---
+// Placeholder home page. The site name is not decided yet.
+const siteName = 'Sky Today (placeholder)';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{siteName}</title>
+  </head>
+  <body>
+    <h1>{siteName}</h1>
+    <p>Setup check: Astronomy Engine is bundled and runs in this browser.</p>
+    <p>Sun's tropical longitude now: <output id="sun">calculating…</output></p>
+
+    <script>
+      import { SunPosition } from 'astronomy-engine';
+      import { formatDMS } from '../lib/astro/angles.js';
+
+      const out = document.getElementById('sun');
+      if (out) {
+        try {
+          out.textContent = formatDMS(SunPosition(new Date()).elon);
+        } catch (err) {
+          out.textContent = `error: ${err instanceof Error ? err.message : err}`;
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "_howTo": [
+    "Each case is one instant with the sidereal longitudes shown by the reference software.",
+    "Reference: Jagannatha Hora, ayanamsa Lahiri (Chitrapaksha), true node unless 'node' says 'mean'.",
+    "'instant' is ISO 8601 with its UTC offset, e.g. 2026-12-09T22:30:00+05:30 or 2026-12-09T17:00:00Z.",
+    "Longitudes can be typed as shown, e.g. \"23 Sc 24' 10.90\\\"\" or \"Sc 23 24 10.9\" or \"233 24 10.9\".",
+    "'ayanamsa' is optional. Leave out any graha you did not record.",
+    "Run 'npm test' after adding cases; 'npm run positions -- <instant>' prints our values for comparison."
+  ],
+  "cases": []
+}
