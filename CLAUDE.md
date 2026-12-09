@@ -15,7 +15,7 @@ A static website showing the current sidereal transits of the nine grahas, read 
 ## Layout
 
 - `src/lib/astro/`: the calculation engine. Plain ES modules with **no DOM use**, so tests import them directly. Everything else (pages, UI scripts) depends on this, never the reverse.
-- `src/pages/`: Astro pages. `src/ui/`: the browser side (wheel, house charts, tables, time controls, the ingress worker). `src/styles/`: `tokens.css` holds every colour and font; Hallmark design stamp at the top of `app.css`.
+- `src/pages/`: Astro pages. `src/ui/`: the browser side (wheel, house charts, tables, time controls, the ingress worker). `src/site/`: build-time only: the sky when the site is built (`snapshot.js`), written into the page's tables as HTML (`html.js`) by the same row builders the browser uses (`src/ui/table-rows.js`). The site is a single page. `src/styles/`: `tokens.css` holds every colour and font; Hallmark design stamp at the top of `app.css`.
 - `test/`: `node --test` tests (`*.test.js`).
 - `test/fixtures/horizons.json`: JPL Horizons values, 1900–2100, made by `npm run fetch-horizons` (needs internet; rows are checked against requested dates). Checked in `test/horizons.test.js`.
 - `test/fixtures/reference-positions.json`: optional sidereal values typed in from Jagannatha Hora or Drik Panchang. Add cases without changing code; `test/support/parse-longitude.js` reads the formats.

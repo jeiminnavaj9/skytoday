@@ -1,6 +1,6 @@
 // Wires the page: state, time controls, and every view.
 import { grahaPositions } from '../lib/astro/positions.js';
-import { isCombust } from '../lib/astro/combustion.js';
+import { grahaFlags } from '../lib/astro/flags.js';
 import { SIGNS } from '../lib/astro/zodiac.js';
 import { createWheel } from './wheel.js';
 import { renderHouseChart } from './house-chart.js';
@@ -30,14 +30,6 @@ const tape = createTape($('#tape'), {
   describe: (t) => formatDateTime(new Date(t)),
 });
 
-function computeFlags(points) {
-  const sun = points.find((p) => p.id === 'sun');
-  return Object.fromEntries(points.map((p) => [p.id, {
-    // Rahu and Ketu always move backwards on average, so they are not marked.
-    retrograde: p.retrograde && p.id !== 'rahu' && p.id !== 'ketu',
-    combust: isCombust(p, sun.sidereal),
-  }]));
-}
 
 function showError(message) {
   const box = $('#calc-error');
@@ -69,7 +61,7 @@ function renderSky() {
     return;
   }
   showError(null);
-  flags = computeFlags(positions.points);
+  flags = grahaFlags(positions.points);
   wheel.setPositions(positions.points, flags);
   matrix.setPositions(positions.points);
   $('#ayanamsa').textContent = formatDegree(positions.ayanamsa.true);

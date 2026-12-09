@@ -5,6 +5,10 @@ import '@fontsource-variable/hanken-grotesk';
 import '@fontsource/dm-mono/400.css';
 import { SIGNS, GRAHAS } from '../lib/astro/zodiac.js';
 import { DEFAULT_COMBUSTION_ORBS } from '../lib/astro/combustion.js';
+import { formatDegree } from '../ui/format.js';
+import { matrixHead, matrixRow, positionRows, ingressRows } from '../ui/table-rows.js';
+import { h, join } from '../site/html.js';
+import { snapshot, utcFormat } from '../site/snapshot.js';
 
 // The combustion orbs, written out from the engine's own table.
 const ORBS = Object.entries(DEFAULT_COMBUSTION_ORBS).map(([id, orb]) => ({
@@ -15,6 +19,15 @@ const ORBS = Object.entries(DEFAULT_COMBUSTION_ORBS).map(([id, orb]) => ({
 // The site name is not decided yet.
 const siteName = 'Sky Today';
 
+// The sky when the site was built, written into the tables so search engines
+// (and readers without JavaScript) see real positions. The page recalculates
+// on load and replaces them. Opens on Mesha; the page then switches to the
+// reader's last lagna.
+const sky = snapshot();
+const matrixHtml = `<thead>${matrixHead(h)}</thead><tbody>${join(sky.matrix.map(({ houses }, i) => matrixRow(h, i + 1, { houses, current: i === 0 }).row))}</tbody>`;
+const positionsHtml = join(positionRows(h, { points: sky.positions.points, flags: sky.flags, lagna: 1 }));
+const ingressHtml = join(ingressRows(h, sky.ingresses, utcFormat));
+
 ---
 <!doctype html>
 <html lang="en">
@@ -23,8 +36,8 @@ const siteName = 'Sky Today';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{siteName}: sidereal transits for all 12 lagnas</title>
-    <meta name="description" content="Where the nine grahas are now in the sidereal zodiac, read for every lagna, calculated in your browser." />
+    <title>Graha gochar today: sidereal positions for all 12 lagnas | {siteName}</title>
+    <meta name="description" content="Current sidereal (Lahiri) positions of the nine grahas and the house each is in for all 12 lagnas, in North and South Indian charts, with sign-change dates. Checked against NASA JPL Horizons." />
     <style is:global>
       @import url("../styles/app.css");
     </style>
@@ -34,9 +47,9 @@ const siteName = 'Sky Today';
       <div class="container topbar-row">
         <a class="wordmark" href="./" aria-label={`${siteName}, back to now`}>{siteName}</a>
         <p class="readout">
-          <time id="readout-time" class="readout-time num"></time>
-          <span id="readout-offset" class="readout-meta num"></span>
-          <span id="readout-mode" class="readout-meta"></span>
+          <time id="readout-time" class="readout-time num" datetime={sky.time.toISOString()}>{utcFormat.readout(sky.time)}</time>
+          <span id="readout-offset" class="readout-meta num">UTC</span>
+          <span id="readout-mode" class="readout-meta">When this page was built</span>
         </p>
         <div class="seg" role="group" aria-label="Rahu and Ketu position">
           <button type="button" class="btn" data-node="true" aria-pressed="true">True node</button>
@@ -72,11 +85,11 @@ const siteName = 'Sky Today';
     </header>
 
     <main>
-      <h1 class="visually-hidden">Sidereal transits for all 12 lagnas</h1>
+      <h1 class="visually-hidden">Graha gochar now: sidereal positions of the nine grahas for all 12 lagnas</h1>
 
       <noscript>
         <div class="container notice">
-          <p>This page calculates the planets’ positions in your browser, so it needs JavaScript. Nothing is sent anywhere.</p>
+          <p>The charts and the time controls need JavaScript. The tables show the positions when this page was built, {utcFormat.dateTime(sky.time)}.</p>
         </div>
       </noscript>
 
@@ -97,7 +110,7 @@ const siteName = 'Sky Today';
             <label class="field">
               <span class="visually-hidden">Lagna</span>
               <select id="lagna-select">
-                {SIGNS.map((s, i) => <option value={i + 1}>{i + 1}. {s.sanskrit} ({s.english})</option>)}
+                {SIGNS.map((s, i) => <option value={i + 1} selected={i === 0}>{i + 1}. {s.sanskrit} ({s.english})</option>)}
               </select>
             </label>
             <button id="lagna-next" type="button" class="btn btn-icon" aria-label="Next lagna">
@@ -160,7 +173,7 @@ const siteName = 'Sky Today';
           <li><span class="swatch house-other" aria-hidden="true"></span>Others: 2, 3, 11</li>
         </ul>
         <div class="table-scroll" tabindex="0" role="region" aria-labelledby="matrix-heading">
-          <table id="matrix" class="data-table matrix"></table>
+          <table id="matrix" class="data-table matrix" set:html={matrixHtml}></table>
         </div>
       </section>
 
@@ -168,7 +181,7 @@ const siteName = 'Sky Today';
         <div class="container block">
           <div class="section-head">
             <h2 id="positions-heading">Exact positions</h2>
-            <p class="lead">Lahiri ayanamsa <span id="ayanamsa" class="num"></span>, <span id="node-kind">true node</span>. Houses from the chosen lagna.</p>
+            <p class="lead">Lahiri ayanamsa <span id="ayanamsa" class="num">{formatDegree(sky.positions.ayanamsa.true)}</span>, <span id="node-kind">true node</span>. Houses from the chosen lagna. Checked against NASA JPL Horizons: within 18″ from 1900 to 2050.</p>
           </div>
           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="positions-heading">
             <table id="positions" class="data-table positions">
@@ -185,7 +198,7 @@ const siteName = 'Sky Today';
                   <th scope="col">State</th>
                 </tr>
               </thead>
-              <tbody></tbody>
+              <tbody set:html={positionsHtml}></tbody>
             </table>
           </div>
         </div>
@@ -208,7 +221,7 @@ const siteName = 'Sky Today';
                 <th scope="col">Next</th>
               </tr>
             </thead>
-            <tbody></tbody>
+            <tbody set:html={ingressHtml}></tbody>
           </table>
         </div>
       </section>
